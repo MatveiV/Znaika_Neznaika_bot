@@ -1,0 +1,16 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY config.py .
+COPY memory.py .
+COPY db.py .
+COPY structured_output.py .
+COPY bot_znaika.py .
+
+RUN mkdir -p /app/data
+
+CMD ["python", "bot_znaika.py"]
